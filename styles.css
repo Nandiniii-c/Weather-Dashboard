@@ -1,0 +1,92 @@
+@charset "UTF-8";
+body {
+  background: linear-gradient(135deg, #3F2D6B, color-mix(in srgb, #3F2D6B 90%, black));
+  color: #ffffff;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+h1 {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.card, .forecast-card {
+  background-color: #4F3A8C !important;
+  color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s;
+}
+.card:hover, .forecast-card:hover {
+  transform: translateY(-3px);
+}
+.card .card-header, .forecast-card .card-header {
+  color: lightgray;
+}
+
+.details-panel-card .list-group-item {
+  background-color: #4F3A8C;
+  border-color: rgba(255, 255, 255, 0.1);
+  padding: 0.75rem 1rem;
+}
+
+.temperature {
+  color: #F8D800;
+}
+
+.weather-icon-img {
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(0 0 5px #F8D800);
+}
+
+#search-btn {
+  background-color: color-mix(in srgb, #3F2D6B 85%, white);
+  border: none;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+#search-btn:hover {
+  background-color: color-mix(in srgb, #3F2D6B 75%, white);
+}
+
+#toggle-unit-btn {
+  background-color: color-mix(in srgb, #4F3A8C 95%, black);
+  border-color: color-mix(in srgb, #4F3A8C 90%, black);
+  border-width: 1px;
+  transition: background-color 0.3s;
+}
+#toggle-unit-btn:hover {
+  background-color: color-mix(in srgb, #4F3A8C 85%, black);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 15px;
+  }
+  .row > [class*=col-] {
+    margin-bottom: 15px;
+  }
+  #forecast-cards {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    justify-content: start !important;
+  }
+  .forecast-card {
+    min-width: 100px;
+    flex: 0 0 auto;
+  }
+}
+.forecast-card {
+  text-align: center;
+  padding: 10px;
+  margin: 5px;
+  flex-basis:  calc(20%  - 10px);
+  min-width: 110px;
+}
+
+/*# sourceMappingURL=styles.css.map */

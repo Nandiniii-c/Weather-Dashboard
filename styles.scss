@@ -1,0 +1,100 @@
+//styles.scss
+//task 8:defining variables for theme and organization
+$primary-bg:#3F2D6B;
+$secondary-bg:#4F3A8C;
+$text-color:#ffffff;
+$highlight-color:#F8D800;
+$border-radius:12px;
+$transition-speed:0.3s;
+body{
+    background:linear-gradient(135deg,$primary-bg,color-mix(in srgb,$primary-bg 90%,black));
+    color:$text-color;
+    min-height:100vh;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top:20px;
+    padding-bottom:20px;
+}
+h1{
+    font-weight:700;
+    color:$text-color;
+}
+//Nested styles for cleaner organization
+.card{
+    background-color: $secondary-bg!important;
+    color:$text-color;
+    border-radius:$border-radius;
+    box-shadow:0 8px 15px rgba(0,0,0,0.3);
+    transition: transform $transition-speed;
+    &:hover{
+        transform:translateY(-3px);
+    }
+    .card-header{
+        color:lightgray;
+    }
+
+}
+.details-panel-card{
+    .list-group-item{
+        background-color:$secondary-bg;
+        border-color:rgba($text-color,0.1);
+        padding:0.75rem 1rem;
+    }
+}
+.temperature{
+    color:$highlight-color;
+}
+.weather-icon-img{
+    width:60px;
+    height:60px;
+    filter: drop-shadow(0 0 5px $highlight-color);
+}
+//task 6:Search Button Styling(using color-mix)
+#search-btn{
+    background-color: color-mix(in srgb,$primary-bg 85%,white);
+    border:none;
+    font-weight:bold;
+    transition: background-color $transition-speed;
+    &:hover{
+        background-color:color-mix(in srgb,$primary-bg 75%,white);
+
+    }
+}
+//task 4:Toggle Button Styling
+#toggle-unit-btn{
+    background-color: color-mix(in srgb,$secondary-bg 95%,black);
+    border-color: color-mix(in srgb, $secondary-bg 90%,black);
+    border-width:1px;
+    transition: background-color $transition-speed;
+    &:hover{
+        background-color: color-mix(in srgb,$secondary-bg 85%,black);
+    }
+}
+//task 3:Responsive design using media queries
+@media(max-width:768px){
+    .container{
+        padding:0 15px;
+    }
+    .row>[class*="col-"]{
+        margin-bottom:15px;
+
+    }
+    #forecast-cards{
+        flex-wrap:nowrap!important;
+        overflow-x:auto;
+        padding-bottom:10px;
+        justify-content:start!important;
+    }
+    .forecast-card{
+        min-width:100px;
+        flex:0 0 auto;
+    }
+
+}
+.forecast-card{
+    @extend .card;
+    text-align:center;
+    padding:10px;
+    margin:5px;
+    flex-basis: calc(20% - 10px);
+    min-width:110px
+}
